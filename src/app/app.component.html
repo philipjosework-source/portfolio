@@ -111,19 +111,20 @@
             START
           </div>
         </button>
-
-        <button
-          type="button"
-          (click)="toggleTheme()"
-          title="Toggle Paper / Polar Night theme"
-          [class]="
-            darkMode()
-              ? 'px-2 py-1 text-[9px] font-mono uppercase tracking-widest border border-[#26292E] text-[#8D9299] hover:text-[#ECEAE4] hover:border-[#6E9BC5] transition-colors'
-              : 'px-2 py-1 text-[9px] font-mono uppercase tracking-widest border border-[#DCDAD3] text-[#5C5B57] hover:text-[#141413] hover:border-[#2B5BB8] transition-colors'
-          "
-        >
-          {{ darkMode() ? 'Paper' : 'Night' }}
-        </button>
+        <div class="flex flex-col items-end gap-2">
+            <button
+              type="button"
+              (click)="toggleTheme()"
+              title="Toggle Paper / Polar Night theme"
+              [class]="
+                darkMode()
+                  ? 'px-2 py-1 text-[9px] font-mono uppercase tracking-widest border border-[#26292E] text-[#8D9299] hover:text-[#ECEAE4] hover:border-[#6E9BC5] transition-colors'
+                  : 'px-2 py-1 text-[9px] font-mono uppercase tracking-widest border border-[#DCDAD3] text-[#5C5B57] hover:text-[#141413] hover:border-[#2B5BB8] transition-colors'
+              "
+            >
+              {{ darkMode() ? 'Paper' : 'Night' }}
+            </button>
+        </div>
       </div>
 
       <!-- Vertical Tick Scale with Category Milestones & Live Indicator -->
@@ -230,7 +231,21 @@
           "
         >
           <span>000 / DOSSIER</span>
-          <span>ERNAKULAM, INDIA · FULL STACK ENGINEER</span>
+            <div class="min-w-0 flex flex-wrap items-center justify-end gap-2">
+              <span>ERNAKULAM, INDIA · FULL STACK ENGINEER</span>
+              <a
+                href="/assets/Philip_Jose_Full_Stack_Engineer.pdf"
+                download="Philip_Jose_Full_Stack_Engineer.pdf"
+                aria-label="Download Philip Jose resume PDF"
+                [class]="
+                  darkMode()
+                    ? 'shrink-0 px-3 py-1.5 text-[10px] font-semibold tracking-[0.12em] bg-[#6E9BC5] text-[#111315] border border-[#6E9BC5] hover:bg-[#ECEAE4] hover:border-[#ECEAE4] transition-colors'
+                    : 'shrink-0 px-3 py-1.5 text-[10px] font-semibold tracking-[0.12em] bg-[#2B5BB8] text-[#F6F5F0] border border-[#2B5BB8] hover:bg-[#141413] hover:border-[#141413] transition-colors'
+                "
+              >
+                Resume ↓
+              </a>
+            </div>
         </div>
 
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-10 xl:gap-12 items-start">
