@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, isDevMode, signal } from '@angular/core';
 import {
   CREDENTIALS,
   EXPERIENCES,
@@ -10,6 +10,21 @@ import {
   RulerTick,
   SKILL_GROUPS,
 } from './data/resume.data';
+
+type ChatRole = 'user' | 'assistant';
+
+interface ChatMessage {
+  role: ChatRole;
+  content: string;
+}
+
+declare global {
+  interface Window {
+    portfolioAssistantConfig?: {
+      aiAssistantEndpoint?: string;
+    };
+  }
+}
 
 @Component({
   selector: 'app-root',
@@ -52,11 +67,34 @@ export class AppComponent {
   toastMessage = signal<string | null>(null);
 
   readonly formEndpoint = this.profile.formEndpoint;
+  readonly aiAssistantEndpoint =
+    this.profile.aiAssistantEndpoint ||
+    (typeof window !== 'undefined'
+      ? window.portfolioAssistantConfig?.aiAssistantEndpoint?.trim() || ''
+      : '') ||
+    (isDevMode() ? 'http://127.0.0.1:8787/chat' : '');
   inquirySender = signal<string>('');
   inquiryEmail = signal<string>('');
   inquiryRole = signal<string>('Senior Full Stack Engineer');
   inquiryMessage = signal<string>('');
   submitStatus = signal<'idle' | 'sending' | 'sent' | 'error'>('idle');
+
+  chatOpen = signal<boolean>(false);
+  chatInput = signal<string>('');
+  chatSending = signal<boolean>(false);
+  chatError = signal<string | null>(null);
+  chatMessages = signal<ChatMessage[]>([
+    {
+      role: 'assistant',
+      content:
+        'Hi! I can help you explore Philip’s projects, experience, and technical skills. What would you like to know?',
+    },
+  ]);
+  readonly chatSuggestions = [
+    'Summarize his experience',
+    'What has he built with .NET?',
+    'Tell me about his team leadership',
+  ];
 
   private toastTimer: ReturnType<typeof setTimeout> | null = null;
   private scrollAudioContext: AudioContext | null = null;
@@ -342,6 +380,85 @@ export class AppComponent {
     } catch {
       this.submitStatus.set('error');
       window.location.href = this.mailtoHref();
+    }
+  }
+
+  async sendChatMessage(event: Event): Promise<void> {
+    event.preventDefault();
+    await this.sendChatQuestion(this.chatInput());
+  }
+
+  async sendSuggestedChatQuestion(question: string): Promise<void> {
+    await this.sendChatQuestion(question);
+  }
+
+  private async sendChatQuestion(question: string): Promise<void> {
+    const trimmedQuestion = question.trim();
+    if (!trimmedQuestion || this.chatSending()) {
+      return;
+    }
+
+    if (!this.aiAssistantEndpoint) {
+      this.chatError.set('The assistant is not connected yet. Configure its Worker URL to enable chat.');
+      return;
+    }
+
+    const previousMessages = this.chatMessages().slice(1).slice(-8);
+    this.chatMessages.update((messages) => [
+      ...messages,
+      { role: 'user', content: trimmedQuestion },
+    ]);
+    this.chatInput.set('');
+    this.chatError.set(null);
+    this.chatSending.set(true);
+
+    try {
+      const response = await fetch(this.aiAssistantEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          messages: [
+            ...previousMessages.map((message) => ({
+              role: message.role,
+              text: message.content,
+            })),
+            { role: 'user', text: trimmedQuestion },
+          ],
+        }),
+      });
+
+      const result: unknown = await response.json();
+      if (!result || typeof result !== 'object') {
+        throw new Error('The assistant returned an invalid response.');
+      }
+
+      if (!response.ok) {
+        const errorMessage =
+          'error' in result && typeof result.error === 'string'
+            ? result.error
+            : 'The assistant could not answer right now. Please try again later.';
+        throw new Error(errorMessage);
+      }
+
+      if (!('reply' in result) || typeof result.reply !== 'string' || !result.reply.trim()) {
+        throw new Error('The assistant returned an empty response. Please try again.');
+      }
+
+      const reply = result.reply;
+      this.chatMessages.update((messages) => [
+        ...messages,
+        { role: 'assistant', content: reply },
+      ]);
+    } catch (error) {
+      this.chatMessages.update((messages) => messages.slice(0, -1));
+      this.chatInput.set(trimmedQuestion);
+      this.chatError.set(
+        error instanceof Error && error.message !== 'Failed to fetch'
+          ? error.message
+          : 'Could not reach the assistant. Please try again later.',
+      );
+    } finally {
+      this.chatSending.set(false);
     }
   }
 

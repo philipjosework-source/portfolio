@@ -1,0 +1,3 @@
+window.portfolioAssistantConfig = {
+  aiAssistantEndpoint: '',
+};

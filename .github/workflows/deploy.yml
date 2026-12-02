@@ -15,7 +15,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  deploy-worker:
+    runs-on: ubuntu-latest
+    outputs:
+      worker_url: ${{ steps.deploy_worker.outputs.deployment-url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy Cloudflare Worker and set Gemini secret
+        id: deploy_worker
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: cloudflare-worker
+          preCommands: wrangler deploy
+          command: deploy
+          secrets: |
+            GEMINI_API_KEY
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
   build:
+    needs: deploy-worker
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -28,6 +51,12 @@ jobs:
 
       - name: Install dependencies
         run: npm install
+
+      - name: Configure the deployed Worker endpoint
+        env:
+          WORKER_URL: ${{ needs.deploy-worker.outputs.worker_url }}
+        run: |
+          node -e 'const value = process.env.WORKER_URL; if (!value) throw new Error("Cloudflare did not provide a Worker URL."); const url = new URL(value); if (url.protocol !== "https:") throw new Error("The Worker URL must use HTTPS."); url.pathname = "/chat"; process.stdout.write(`window.portfolioAssistantConfig = ${JSON.stringify({ aiAssistantEndpoint: url.href })};\n`);' > public/assistant-config.js
 
       - name: Build Angular production bundle
         run: npm run build:gh-pages

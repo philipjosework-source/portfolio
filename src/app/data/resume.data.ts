@@ -60,6 +60,8 @@ export const PROFILE = {
   formEndpoint: '',
   // Optional: only needed if using Web3Forms (free access key from https://web3forms.com/)
   web3FormsAccessKey: '',
+  // Set this to the deployed Cloudflare Worker URL ending in /chat.
+  aiAssistantEndpoint: '',
 };
 
 export const NAV_ITEMS = [
