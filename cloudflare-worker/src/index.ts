@@ -258,8 +258,18 @@ function isChatMessages(value: unknown): value is ChatMessage[] {
 }
 
 function getContactDetailsReply(question: string): string | null {
+  const normalizedQuestion = question
+    .toLowerCase()
+    .replace(/[^\w\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const isShortContactFollowUp =
+    /^(?:(?:his|that|the|philip) )?(?:(?:phone|mobile|telephone) )?(?:call|number|phone|mobile|telephone|email|contact)$/.test(
+      normalizedQuestion,
+    );
   const asksForContactDetails =
-    /\b(?:contact(?:\s+(?:details?|info(?:rmation)?))?|e-?mail(?:\s+address)?|phone(?:\s+number)?|mobile(?:\s+number)?|telephone(?:\s+number)?|how\s+(?:can|do)\s+(?:i|we)\s+(?:reach|contact)|reach\s+Philip)\b/i.test(
+    isShortContactFollowUp ||
+    /\b(?:contact(?:\s+(?:details?|info(?:rmation)?))?|e-?mail(?:\s+address)?|phone(?:\s+number)?|mobile(?:\s+number)?|telephone(?:\s+number)?|how\s+(?:can|do)\s+(?:i|we)\s+(?:reach|contact)|reach\s+(?:Philip|him)|(?:can|could|may)\s+i\s+call(?:\s+(?:him|Philip))?)\b/i.test(
       question,
     );
   if (!asksForContactDetails) {
