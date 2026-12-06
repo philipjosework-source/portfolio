@@ -10,6 +10,7 @@ import {
   RulerTick,
   SKILL_GROUPS,
 } from './data/resume.data';
+import { renderChatMarkdown } from './chat-markdown';
 
 type ChatRole = 'user' | 'assistant';
 
@@ -386,6 +387,10 @@ export class AppComponent {
   async sendChatMessage(event: Event): Promise<void> {
     event.preventDefault();
     await this.sendChatQuestion(this.chatInput());
+  }
+
+  formatAssistantMessage(content: string): string {
+    return renderChatMarkdown(content);
   }
 
   async sendSuggestedChatQuestion(question: string): Promise<void> {

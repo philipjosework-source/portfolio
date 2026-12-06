@@ -961,7 +961,11 @@
                   : 'mr-4 p-3 text-sm leading-relaxed whitespace-pre-wrap border-l-2 border-[#2B5BB8] text-[#363532]'
             "
           >
-            {{ message.content }}
+            @if (message.role === 'assistant') {
+              <div [innerHTML]="formatAssistantMessage(message.content)"></div>
+            } @else {
+              {{ message.content }}
+            }
           </div>
         }
         @if (chatSending()) {
