@@ -139,8 +139,8 @@ export default {
     }
 
     const messages = payload.messages;
-    if (messages.some((message) => message.text.length > 800)) {
-      return json({ error: 'A chat message is too long.' }, 413, origin);
+    if (messages.some((message) => message.role === 'user' && message.text.length > 800)) {
+      return json({ error: 'A user message is too long.' }, 413, origin);
     }
 
     const systemInstruction = [
