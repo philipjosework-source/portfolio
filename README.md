@@ -65,7 +65,7 @@ The portfolio includes an “Ask AI” chat panel. Its backend is a Cloudflare W
 
 ### AI assistant deployment details
 
-The Actions workflow gets the Worker URL from Wrangler and writes it to `public/assistant-config.js` during the production build. You do not need to hard-code the production URL in `src/app/data/resume.data.ts`. If you use a custom portfolio domain, add its origin to `ALLOWED_ORIGINS` in `cloudflare-worker/wrangler.toml`.
+The Actions workflow gets the Worker URL from Wrangler and writes it to `public/assistant-config.js` during the production build. You do not need to hard-code the production URL in `src/app/data/resume.data.ts`. The current custom portfolio origin, `https://philip-jose.is-a.dev`, is included in `ALLOWED_ORIGINS` in `cloudflare-worker/wrangler.toml`; add any other custom domain origins there too.
 
 The Worker uses the free-tier `gemini-3.5-flash-lite` model by default. Local development uses `cloudflare-worker/.dev.vars.dev` and `npx wrangler dev --env dev`; that file is git-ignored.
 
