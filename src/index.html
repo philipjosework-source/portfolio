@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth loading">
 <head>
   <meta charset="utf-8" />
   <title>Philip Jose - Full Stack Engineer (.NET Core, C#, Angular, ReactJs)</title>
@@ -36,6 +36,11 @@
       transition: opacity 250ms ease;
     }
 
+    html.loading,
+    body.loading {
+      overflow: hidden;
+    }
+
     #initial-loader img {
       display: block;
       width: 320px;
@@ -52,7 +57,7 @@
     }
   </style>
 </head>
-<body class="antialiased">
+<body class="antialiased loading">
   <div id="initial-loader" role="status" aria-label="Loading portfolio">
     <img id="initial-loader-animation" src="assets/portfolio-loading-cat.gif" alt="" />
   </div>
@@ -61,20 +66,33 @@
     (() => {
       const loader = document.getElementById('initial-loader');
       const animation = document.getElementById('initial-loader-animation');
-      if (!loader || !animation) return;
+      const unlockScroll = () => {
+        document.documentElement.classList.remove('loading');
+        document.body.classList.remove('loading');
+      };
+      const removeLoader = () => {
+        if (loader) loader.remove();
+        unlockScroll();
+      };
+      if (!loader || !animation) {
+        removeLoader();
+        return;
+      }
 
+      const oneCycleDurationMs = 6920;
+      const revealLeadTimeMs = 1000;
       let cycleTimerStarted = false;
       const finishAfterOneCycle = () => {
         if (cycleTimerStarted) return;
         cycleTimerStarted = true;
         window.setTimeout(() => {
           loader.classList.add('is-hidden');
-          window.setTimeout(() => loader.remove(), 250);
-        }, 6920);
+          window.setTimeout(removeLoader, 250);
+        }, oneCycleDurationMs - revealLeadTimeMs);
       };
 
       animation.addEventListener('load', finishAfterOneCycle, { once: true });
-      animation.addEventListener('error', () => loader.remove(), { once: true });
+      animation.addEventListener('error', removeLoader, { once: true });
       if (animation.complete && animation.naturalWidth) finishAfterOneCycle();
     })();
   </script>
