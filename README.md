@@ -13,9 +13,9 @@ The Angular site runs on GitHub Pages; Gemini calls run through a Cloudflare Wor
 The workflow deploys the Worker, stores the Gemini key as an encrypted Worker secret, injects the Worker URL into the Angular production build, and publishes both services. Keep all keys in GitHub/Cloudflare secrets, never in source files. Ensure your Cloudflare account has a `workers.dev` subdomain enabled.
 
 1. Enable GitHub Pages: open **Settings → Pages**, then set **Build and deployment → Source** to **GitHub Actions**.
-2. Push changes to `main`. The included `.github/workflows/deploy.yml` deploys the Worker and publishes the portfolio at `https://philipjosework-source.github.io/portfolio/`.
+2. Push changes to `main`. The included `.github/workflows/deploy.yml` deploys the Worker and publishes the portfolio at `https://philip-jose.is-a.dev/`.
 
-If your repository name is not `portfolio`, update `--base-href /portfolio/` in `package.json` under `build:gh-pages`.
+The custom domain serves the site from `/`, so `build:gh-pages` uses `--base-href /`. If deploying to a GitHub Pages project URL without a custom domain, use `--base-href /<repository-name>/` instead.
 
 ### Connect Lead Capture (Optional)
 Open `src/app/data/resume.data.ts` and configure either free static form service so inquiries go straight to `philipjosework@gmail.com`:
