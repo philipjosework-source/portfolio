@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, isDevMode, signal } from '@angular/core';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  isDevMode,
+  signal,
+} from '@angular/core';
 import {
   CREDENTIALS,
   EXPERIENCES,
@@ -13,6 +20,7 @@ import {
 import { renderChatMarkdown } from './chat-markdown';
 
 type ChatRole = 'user' | 'assistant';
+type ResumeCountry = 'Finland' | 'India';
 
 interface ChatMessage {
   role: ChatRole;
@@ -46,6 +54,7 @@ export class AppComponent {
   readonly credentials = CREDENTIALS;
 
   darkMode = signal<boolean>(this.loadInitialTheme());
+  resumeCountry = signal<ResumeCountry | null>(null);
   mobileMenuOpen = signal<boolean>(false);
   activeSection = signal<string>('overview');
   scrollPercent = signal<number>(0);
@@ -93,6 +102,12 @@ export class AppComponent {
 
   private toastTimer: ReturnType<typeof setTimeout> | null = null;
 
+  constructor() {
+    afterNextRender(() => {
+      this.resumeCountry.set(this.detectResumeCountry());
+    });
+  }
+
   filteredProjects = computed(() => {
     const f = this.selectedFilter();
     if (f === 'All') return this.projects;
@@ -122,6 +137,13 @@ export class AppComponent {
     } catch {
       return false;
     }
+  }
+
+  private detectResumeCountry(): ResumeCountry | null {
+    const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (timeZone === 'Europe/Helsinki') return 'Finland';
+    if (timeZone === 'Asia/Kolkata' || timeZone === 'Asia/Calcutta') return 'India';
+    return null;
   }
 
   onWindowScroll(): void {

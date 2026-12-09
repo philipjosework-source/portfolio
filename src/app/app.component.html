@@ -263,18 +263,68 @@
                   <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.47-.89 1.63-1.83 3.36-1.83 3.59 0 4.26 2.36 4.26 5.43v6.29h.03ZM5.32 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.54V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0Z" />
                 </svg>
               </a>
-              <a
-                href="/assets/Philip_Jose_Full_Stack_Engineer.pdf"
-                download="Philip_Jose_Full_Stack_Engineer.pdf"
-                aria-label="Download Philip Jose resume PDF"
-                [class]="
-                  darkMode()
-                    ? 'shrink-0 px-3 py-1.5 text-[10px] font-semibold tracking-[0.12em] bg-[#6E9BC5] text-[#111315] border border-[#6E9BC5] hover:bg-[#ECEAE4] hover:border-[#ECEAE4] transition-colors'
-                    : 'shrink-0 px-3 py-1.5 text-[10px] font-semibold tracking-[0.12em] bg-[#2B5BB8] text-[#F6F5F0] border border-[#2B5BB8] hover:bg-[#141413] hover:border-[#141413] transition-colors'
-                "
-              >
-                Resume ↓
-              </a>
+              @if (resumeCountry(); as country) {
+                <a
+                  [href]="
+                    country === 'Finland'
+                      ? '/assets/Philip_Jose_Finland.pdf'
+                      : '/assets/Philip_Jose_Full_Stack_Engineer.pdf'
+                  "
+                  [attr.download]="
+                    country === 'Finland' ? 'Philip_Jose_Finland.pdf' : 'Philip_Jose_India.pdf'
+                  "
+                  aria-label="Download Philip Jose resume PDF"
+                  [class]="
+                    darkMode()
+                      ? 'shrink-0 px-3 py-1.5 text-[10px] font-semibold tracking-[0.12em] bg-[#6E9BC5] text-[#111315] border border-[#6E9BC5] hover:bg-[#ECEAE4] hover:border-[#ECEAE4] transition-colors'
+                      : 'shrink-0 px-3 py-1.5 text-[10px] font-semibold tracking-[0.12em] bg-[#2B5BB8] text-[#F6F5F0] border border-[#2B5BB8] hover:bg-[#141413] hover:border-[#141413] transition-colors'
+                  "
+                >
+                  Resume ↓
+                </a>
+              } @else {
+                <details class="relative" aria-label="Choose resume country">
+                  <summary
+                    [class]="
+                      darkMode()
+                        ? 'shrink-0 list-none cursor-pointer px-3 py-1.5 text-[10px] font-semibold tracking-[0.12em] bg-[#6E9BC5] text-[#111315] border border-[#6E9BC5] hover:bg-[#ECEAE4] hover:border-[#ECEAE4] transition-colors'
+                        : 'shrink-0 list-none cursor-pointer px-3 py-1.5 text-[10px] font-semibold tracking-[0.12em] bg-[#2B5BB8] text-[#F6F5F0] border border-[#2B5BB8] hover:bg-[#141413] hover:border-[#141413] transition-colors'
+                    "
+                  >
+                    Resume ↓
+                  </summary>
+                  <div
+                    [class]="
+                      darkMode()
+                        ? 'absolute right-0 z-50 mt-2 min-w-[8rem] border border-[#26292E] bg-[#111315] p-1 shadow-xl'
+                        : 'absolute right-0 z-50 mt-2 min-w-[8rem] border border-[#DCDAD3] bg-white p-1 shadow-xl'
+                    "
+                  >
+                    <a
+                      href="/assets/Philip_Jose_Full_Stack_Engineer.pdf"
+                      download="Philip_Jose_India.pdf"
+                      [class]="
+                        darkMode()
+                          ? 'block px-3 py-2 text-[10px] font-semibold tracking-[0.12em] text-[#ECEAE4] hover:bg-[#26292E]'
+                          : 'block px-3 py-2 text-[10px] font-semibold tracking-[0.12em] text-[#141413] hover:bg-[#F6F5F0]'
+                      "
+                    >
+                      India
+                    </a>
+                    <a
+                      href="/assets/Philip_Jose_Finland.pdf"
+                      download="Philip_Jose_Finland.pdf"
+                      [class]="
+                        darkMode()
+                          ? 'block px-3 py-2 text-[10px] font-semibold tracking-[0.12em] text-[#ECEAE4] hover:bg-[#26292E]'
+                          : 'block px-3 py-2 text-[10px] font-semibold tracking-[0.12em] text-[#141413] hover:bg-[#F6F5F0]'
+                      "
+                    >
+                      Finland
+                    </a>
+                  </div>
+                </details>
+              }
             </div>
         </div>
 
