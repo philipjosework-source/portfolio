@@ -54,6 +54,7 @@ export const PROFILE = {
   nationality: 'Indian',
   location: 'Ernakulam, India',
   email: 'philipjosework@gmail.com',
+  linkedinUrl: 'https://www.linkedin.com/in/philip-jose-451752186/',
   phones: ['(+91) 7558029923', '(+91) 7306727713'],
   languages: 'English (C2 Listen/Write, C1 Read/Speak) · Malayalam',
   // Paste a Formspree URL (https://formspree.io/f/your-id) OR Web3Forms endpoint (https://api.web3forms.com/submit)
@@ -102,7 +103,7 @@ export const PROJECTS: ProjectItem[] = [
     organization: 'EY — Global Offices',
     period: '02/2026 – 04/2026',
     domain: 'Enterprise',
-    stack: ['.NET Core', 'C#', 'Angular', 'SQL Server', 'Web API'],
+    stack: ['.NET Core', 'C#', 'Angular', 'SQL Server', 'Web API', 'Azure Functions'],
     summary:
       'Global post-onboarding milestone portal guiding new joiners from Week 1 through Month 3 across EY offices worldwide.',
     highlights: [
@@ -119,7 +120,7 @@ export const PROJECTS: ProjectItem[] = [
     organization: 'EY — Ernakulam, India',
     period: '12/2025 – Current',
     domain: 'Enterprise',
-    stack: ['.NET Core', 'C#', 'Angular', 'SQL Server', 'Web API'],
+    stack: ['.NET Core', 'C#', 'Angular', 'SQL Server', 'Web API', 'Azure Functions'],
     summary:
       'Candidate onboarding platform handling sensitive personal, employment, finance, and compliance documentation with guided step-by-step progression.',
     highlights: [
@@ -231,13 +232,13 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: 'infra',
     code: 'OPS / 03',
     label: 'Infrastructure & Delivery',
-    items: ['Azure DevOps', 'GitHub', 'Software Infrastructure', 'Docker', 'IIS', 'Agile Methodologies'],
+    items: ['Azure DevOps', 'Azure Functions', 'GitHub', 'Software Infrastructure', 'Docker', 'IIS', 'Agile Methodologies'],
   },
   {
     id: 'ai',
     code: 'AI / 04',
     label: 'AI-Assisted Engineering',
-    items: ['GitHub Copilot', 'Claude Code', 'Generative AI'],
+    items: ['LLM API', 'GitHub Copilot', 'Claude Code', 'Generative AI'],
   },
 ];
 

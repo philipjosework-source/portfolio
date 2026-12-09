@@ -25,6 +25,21 @@
       >
     </div>
     <div class="flex items-center gap-2">
+      <a
+        [href]="profile.linkedinUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Visit Philip Jose on LinkedIn"
+        [class]="
+          darkMode()
+            ? 'w-8 h-8 flex items-center justify-center border border-[#26292E] text-white hover:border-[#0A66C2] hover:text-[#0A66C2] transition-colors'
+            : 'w-8 h-8 flex items-center justify-center border border-[#DCDAD3] text-black hover:border-[#0A66C2] hover:text-[#0A66C2] transition-colors'
+        "
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="w-4 h-4" fill="currentColor">
+          <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.47-.89 1.63-1.83 3.36-1.83 3.59 0 4.26 2.36 4.26 5.43v6.29h.03ZM5.32 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.54V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0Z" />
+        </svg>
+      </a>
       <button
         type="button"
         (click)="toggleTheme()"
@@ -234,6 +249,21 @@
             <div class="min-w-0 flex flex-wrap items-center justify-end gap-2">
               <span>ERNAKULAM, INDIA · FULL STACK ENGINEER</span>
               <a
+                [href]="profile.linkedinUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Philip Jose on LinkedIn"
+                [class]="
+                  darkMode()
+                    ? 'w-8 h-8 flex items-center justify-center border border-[#26292E] text-white hover:border-[#0A66C2] hover:text-[#0A66C2] transition-colors'
+                    : 'w-8 h-8 flex items-center justify-center border border-[#DCDAD3] text-black hover:border-[#0A66C2] hover:text-[#0A66C2] transition-colors'
+                "
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="w-4 h-4" fill="currentColor">
+                  <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.47-.89 1.63-1.83 3.36-1.83 3.59 0 4.26 2.36 4.26 5.43v6.29h.03ZM5.32 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.54V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0Z" />
+                </svg>
+              </a>
+              <a
                 href="/assets/Philip_Jose_Full_Stack_Engineer.pdf"
                 download="Philip_Jose_Full_Stack_Engineer.pdf"
                 aria-label="Download Philip Jose resume PDF"
@@ -262,7 +292,7 @@
             >
               Full Stack Engineer with 5+ years of experience building production-grade systems in
              <span class="font-medium">.NET Core, C#, and SQL Server</span>,
-              with modern front ends in Angular and React. I currently work &#64; EY, where I engineer global onboarding platforms used across regions and business units. I care about clean architecture, reliable delivery, and software that makes complex enterprise workflows feel simple.
+              with modern front ends in Angular and React. My toolkit also includes Azure Functions and LLM APIs. I currently work &#64; EY, where I engineer global onboarding platforms used across regions and business units. I care about clean architecture, reliable delivery, and software that makes complex enterprise workflows feel simple.
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-2">
@@ -305,7 +335,7 @@
             </div>
             <div class="py-3 grid grid-cols-12 gap-2">
               <span [class]="darkMode() ? 'col-span-4 font-mono text-[11px] uppercase text-[#8D9299]' : 'col-span-4 font-mono text-[11px] uppercase text-[#5C5B57]'">Tenure</span>
-              <span class="col-span-8 tabular-nums">5+ Years (4 yrs Team Lead / Core Dev at Datafloat)</span>
+              <span class="col-span-8 tabular-nums">5+ Years (3 yrs Team Lead / Core Dev at Datafloat)</span>
             </div>
             <div class="py-3 grid grid-cols-12 gap-2">
               <span [class]="darkMode() ? 'col-span-4 font-mono text-[11px] uppercase text-[#8D9299]' : 'col-span-4 font-mono text-[11px] uppercase text-[#5C5B57]'">Award</span>
@@ -316,11 +346,11 @@
             </div>
             <div class="py-3 grid grid-cols-12 gap-2">
               <span [class]="darkMode() ? 'col-span-4 font-mono text-[11px] uppercase text-[#8D9299]' : 'col-span-4 font-mono text-[11px] uppercase text-[#5C5B57]'">AI Workflow</span>
-              <span class="col-span-8">GitHub Copilot &amp; Claude Code (reviewed &amp; tested)</span>
+              <span class="col-span-8">GitHub Copilot &amp; Claude Code (reviewed &amp; tested) · AI-driven development</span>
             </div>
             <div class="py-3 grid grid-cols-12 gap-2">
               <span [class]="darkMode() ? 'col-span-4 font-mono text-[11px] uppercase text-[#8D9299]' : 'col-span-4 font-mono text-[11px] uppercase text-[#5C5B57]'">Focus</span>
-              <span class="col-span-8">Senior Full Stack · .NET Core, C#, Angular &amp; React</span>
+              <span class="col-span-8">Senior Full Stack · .NET Core, C#, Angular, React, Azure Functions &amp; LLM APIs</span>
             </div>
             <div class="py-3 grid grid-cols-12 gap-2">
               <span [class]="darkMode() ? 'col-span-4 font-mono text-[11px] uppercase text-[#8D9299]' : 'col-span-4 font-mono text-[11px] uppercase text-[#5C5B57]'">Languages</span>
@@ -385,8 +415,8 @@
                 (click)="toggleProject(project.id)"
                 [class]="
                   darkMode()
-                    ? 'w-full py-6 text-left grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline hover:bg-[#171A1E] px-2 -mx-2 transition-colors'
-                    : 'w-full py-6 text-left grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline hover:bg-[#EFECE4] px-2 -mx-2 transition-colors'
+                    ? 'w-full py-6 px-2 text-left grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline hover:bg-[#171A1E] transition-colors'
+                    : 'w-full py-6 px-2 text-left grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline hover:bg-[#EFECE4] transition-colors'
                 "
               >
                 <span [class]="darkMode() ? 'md:col-span-1 font-mono text-xs text-[#8D9299]' : 'md:col-span-1 font-mono text-xs text-[#5C5B57]'">
@@ -435,8 +465,8 @@
                 <div
                   [class]="
                     darkMode()
-                      ? 'pb-8 pt-2 px-2 md:pl-[8.333%] grid grid-cols-1 lg:grid-cols-12 gap-6 bg-[#14171A]'
-                      : 'pb-8 pt-2 px-2 md:pl-[8.333%] grid grid-cols-1 lg:grid-cols-12 gap-6 bg-[#F1EFE8]'
+                      ? 'pb-8 pt-2 px-2 md:pl-[calc(8.333%_+_0.5rem)] grid grid-cols-1 lg:grid-cols-12 gap-6 bg-[#14171A]'
+                      : 'pb-8 pt-2 px-2 md:pl-[calc(8.333%_+_0.5rem)] grid grid-cols-1 lg:grid-cols-12 gap-6 bg-[#F1EFE8]'
                   "
                 >
                   <div class="lg:col-span-8 space-y-4">
@@ -755,6 +785,31 @@
                   Copy
                 </button>
               </div>
+
+              <a
+                [href]="profile.linkedinUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Philip Jose on LinkedIn"
+                [class]="
+                  darkMode()
+                    ? 'py-3 flex items-center justify-between gap-4 text-white hover:text-[#0A66C2] transition-colors'
+                    : 'py-3 flex items-center justify-between gap-4 text-black hover:text-[#0A66C2] transition-colors'
+                "
+              >
+                <div>
+                  <div class="font-mono text-[10px] uppercase opacity-60">Professional Network</div>
+                  <div class="font-medium">LinkedIn</div>
+                </div>
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  class="w-5 h-5 shrink-0"
+                  fill="currentColor"
+                >
+                  <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.47-.89 1.63-1.83 3.36-1.83 3.59 0 4.26 2.36 4.26 5.43v6.29h.03ZM5.32 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.54V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0Z" />
+                </svg>
+              </a>
 
             </div>
           </div>

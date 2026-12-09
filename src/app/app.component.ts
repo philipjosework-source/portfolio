@@ -33,10 +33,6 @@ declare global {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(window:scroll)': 'onWindowScroll()',
-    '(window:pointerdown)': 'unlockScrollSound()',
-    '(window:wheel)': 'unlockScrollSound()',
-    '(window:touchstart)': 'unlockScrollSound()',
-    '(window:keydown)': 'unlockScrollSound()',
   },
 })
 export class AppComponent {
@@ -53,8 +49,6 @@ export class AppComponent {
   mobileMenuOpen = signal<boolean>(false);
   activeSection = signal<string>('overview');
   scrollPercent = signal<number>(0);
-  scrollSoundEnabled = signal<boolean>(true);
-  scrollSoundUnlocked = signal<boolean>(false);
 
   formattedScrollPercent = computed(() => String(this.scrollPercent()).padStart(3, '0'));
   activeTickIndex = computed(() => Math.round((this.scrollPercent() / 100) * 40));
@@ -98,15 +92,6 @@ export class AppComponent {
   ];
 
   private toastTimer: ReturnType<typeof setTimeout> | null = null;
-  private scrollAudioContext: AudioContext | null = null;
-  private scrollNoiseBuffer: AudioBuffer | null = null;
-  private scrollTextureSource: AudioBufferSourceNode | null = null;
-  private scrollTextureGain: GainNode | null = null;
-  private scrollTextureLowPass: BiquadFilterNode | null = null;
-  private scrollSoundStopTimer: ReturnType<typeof setTimeout> | null = null;
-  private scrollSoundUnlockWarningShown = false;
-  private lastScrollSoundAt = 0;
-  private lastScrollSoundY = 0;
 
   filteredProjects = computed(() => {
     const f = this.selectedFilter();
@@ -144,7 +129,6 @@ export class AppComponent {
     const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
     const pct = Math.min(100, Math.max(0, Math.round((window.scrollY / maxScroll) * 100)));
     this.scrollPercent.set(pct);
-    this.playScrollTexture();
 
     const ids = ['overview', 'work', 'experience', 'credentials', 'contact'];
     const viewportMid = window.innerHeight * 0.35;
@@ -162,153 +146,6 @@ export class AppComponent {
       current = 'contact';
     }
     this.activeSection.set(current);
-  }
-
-  unlockScrollSound(): void {
-    const AudioContextConstructor =
-      window.AudioContext ??
-      (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!this.scrollSoundEnabled() || this.scrollSoundUnlocked()) {
-      return;
-    }
-    if (!AudioContextConstructor) {
-      this.scrollSoundEnabled.set(false);
-      this.showToast('Scroll sound is not supported by this browser');
-      return;
-    }
-
-    this.scrollAudioContext ??= new AudioContextConstructor();
-    this.primeScrollSound();
-    if (this.scrollAudioContext.state === 'running') {
-      this.scrollSoundUnlocked.set(true);
-      return;
-    }
-
-    const resume =
-      this.scrollAudioContext.state === 'suspended'
-        ? this.scrollAudioContext.resume()
-        : Promise.resolve();
-    void resume
-      .then(() => {
-        this.scrollSoundUnlocked.set(true);
-      })
-      .catch(() => {
-        if (!this.scrollSoundUnlockWarningShown) {
-          this.scrollSoundUnlockWarningShown = true;
-          this.showToast('A click, tap, or key press may be needed to enable scroll sound');
-        }
-      });
-  }
-
-  private primeScrollSound(): void {
-    if (!this.scrollAudioContext) {
-      return;
-    }
-    this.ensureScrollNoiseBuffer();
-    if (!this.scrollTextureSource) {
-      this.startScrollTextureSource();
-    }
-  }
-
-  private ensureScrollNoiseBuffer(): void {
-    const context = this.scrollAudioContext;
-    if (!context || this.scrollNoiseBuffer) {
-      return;
-    }
-
-    const buffer = context.createBuffer(1, context.sampleRate, context.sampleRate);
-    const samples = buffer.getChannelData(0);
-    let peak = 0;
-    for (let i = 0; i < samples.length; i++) {
-      const phase = ((i / context.sampleRate) * 24) % 1;
-      const rollingPulse = 0.22 + 0.78 * (0.5 - 0.5 * Math.cos(phase * Math.PI * 2));
-      samples[i] = (Math.random() * 2 - 1) * rollingPulse;
-      peak = Math.max(peak, Math.abs(samples[i]));
-    }
-    for (let i = 0; i < samples.length; i++) {
-      samples[i] = (samples[i] / peak) * 0.75;
-    }
-    this.scrollNoiseBuffer = buffer;
-  }
-
-  private startScrollTextureSource(): void {
-    const context = this.scrollAudioContext;
-    if (!context || !this.scrollNoiseBuffer || this.scrollTextureSource) {
-      return;
-    }
-
-    const source = context.createBufferSource();
-    const highPass = context.createBiquadFilter();
-    const lowPass = context.createBiquadFilter();
-    const gain = context.createGain();
-    source.buffer = this.scrollNoiseBuffer;
-    source.loop = true;
-    source.playbackRate.value = 1;
-    highPass.type = 'highpass';
-    highPass.frequency.value = 260;
-    highPass.Q.value = 0.45;
-    lowPass.type = 'lowpass';
-    lowPass.frequency.value = 1900;
-    lowPass.Q.value = 0.45;
-    gain.gain.value = 0.0001;
-    source.connect(highPass);
-    highPass.connect(lowPass);
-    lowPass.connect(gain);
-    gain.connect(context.destination);
-    source.start();
-    this.scrollTextureSource = source;
-    this.scrollTextureGain = gain;
-    this.scrollTextureLowPass = lowPass;
-  }
-
-  private playScrollTexture(): void {
-    const scrollY = window.scrollY;
-    const now = performance.now();
-    const distance = Math.abs(scrollY - this.lastScrollSoundY);
-    if (!this.scrollSoundEnabled() || !this.scrollSoundUnlocked() || distance === 0) {
-      return;
-    }
-
-    const elapsed = Math.max(12, now - this.lastScrollSoundAt);
-    this.lastScrollSoundY = scrollY;
-    this.lastScrollSoundAt = now;
-    const context = this.scrollAudioContext;
-    if (!context) {
-      return;
-    }
-    if (context.state === 'suspended') {
-      void context.resume().catch(() => {
-        this.scrollSoundEnabled.set(false);
-        this.showToast('Scroll sound could not be started');
-      });
-    }
-
-    this.ensureScrollNoiseBuffer();
-
-    const volume = Math.min(0.12, 0.018 + (distance / elapsed) * 0.09);
-    if (!this.scrollTextureSource) {
-      this.startScrollTextureSource();
-    }
-
-    this.scrollTextureGain?.gain.setTargetAtTime(volume, context.currentTime, 0.025);
-    this.scrollTextureLowPass?.frequency.setTargetAtTime(
-      Math.min(2600, 1500 + volume * 14000),
-      context.currentTime,
-      0.04,
-    );
-    this.scrollTextureSource?.playbackRate.setTargetAtTime(
-      Math.min(1.8, 0.75 + (distance / elapsed) * 0.4),
-      context.currentTime,
-      0.035,
-    );
-    if (this.scrollSoundStopTimer) clearTimeout(this.scrollSoundStopTimer);
-    this.scrollSoundStopTimer = setTimeout(() => {
-      const gain = this.scrollTextureGain;
-      if (gain) {
-        gain.gain.setTargetAtTime(0.0001, context.currentTime, 0.045);
-      }
-      this.scrollSoundStopTimer = null;
-    }, 110);
   }
 
   onTickClick(tick: RulerTick): void {
