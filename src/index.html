@@ -24,8 +24,59 @@
     rel="stylesheet"
   />
   <script src="assistant-config.js"></script>
+  <style>
+    #initial-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      opacity: 1;
+      transition: opacity 250ms ease;
+    }
+
+    #initial-loader img {
+      display: block;
+      width: 320px;
+      max-width: 70vw;
+      max-height: 50vh;
+      height: auto;
+      border: 0;
+      outline: 0;
+    }
+
+    #initial-loader.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
 </head>
 <body class="antialiased">
+  <div id="initial-loader" role="status" aria-label="Loading portfolio">
+    <img id="initial-loader-animation" src="assets/portfolio-loading-cat.gif" alt="" />
+  </div>
   <app-root></app-root>
+  <script>
+    (() => {
+      const loader = document.getElementById('initial-loader');
+      const animation = document.getElementById('initial-loader-animation');
+      if (!loader || !animation) return;
+
+      let cycleTimerStarted = false;
+      const finishAfterOneCycle = () => {
+        if (cycleTimerStarted) return;
+        cycleTimerStarted = true;
+        window.setTimeout(() => {
+          loader.classList.add('is-hidden');
+          window.setTimeout(() => loader.remove(), 250);
+        }, 6920);
+      };
+
+      animation.addEventListener('load', finishAfterOneCycle, { once: true });
+      animation.addEventListener('error', () => loader.remove(), { once: true });
+      if (animation.complete && animation.naturalWidth) finishAfterOneCycle();
+    })();
+  </script>
 </body>
 </html>
