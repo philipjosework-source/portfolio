@@ -20,7 +20,7 @@ import {
 import { renderChatMarkdown } from './chat-markdown';
 
 type ChatRole = 'user' | 'assistant';
-type ResumeCountry = 'Finland' | 'India';
+type ResumeCountry = 'Finland' | 'India' | 'Netherlands';
 
 interface ChatMessage {
   role: ChatRole;
@@ -54,7 +54,7 @@ export class AppComponent {
   readonly credentials = CREDENTIALS;
 
   darkMode = signal<boolean>(this.loadInitialTheme());
-  resumeCountry = signal<ResumeCountry | null>(null);
+  resumeCountry = signal<ResumeCountry>('India');
   mobileMenuOpen = signal<boolean>(false);
   activeSection = signal<string>('overview');
   scrollPercent = signal<number>(0);
@@ -139,11 +139,12 @@ export class AppComponent {
     }
   }
 
-  private detectResumeCountry(): ResumeCountry | null {
+  private detectResumeCountry(): ResumeCountry {
     const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     if (timeZone === 'Europe/Helsinki') return 'Finland';
     if (timeZone === 'Asia/Kolkata' || timeZone === 'Asia/Calcutta') return 'India';
-    return null;
+    if (timeZone === 'Europe/Amsterdam' || timeZone === 'Europe/Brussels') return 'Netherlands';
+    return 'India';
   }
 
   onWindowScroll(): void {
